@@ -1,4 +1,3 @@
-
 const AC=['#8B7FFF','#FF6B9D','#00D9A3','#E24B4A','#F59E0B','#3B82F6','#EC4899','#10B981'];
 const gc=i=>AC[i%AC.length];
 const ini=n=>n.split(' ').map(x=>x[0]).join('');
@@ -507,7 +506,9 @@ function toast(msg){
 }
 
 document.addEventListener('click',e=>{
-  if(!e.target.close
+  if(!e.target.closest('#notifPanel')&&!e.target.closest('.ib'))document.getElementById('notifPanel').classList.remove('open');
+  if(!e.target.closest('.post-menu')&&!e.target.closest('.pmore-btn'))document.querySelectorAll('.post-menu.show').forEach(m=>m.classList.remove('show'));
+});
 
 setTimeout(()=>{
   document.getElementById('splash').classList.add('hide');
