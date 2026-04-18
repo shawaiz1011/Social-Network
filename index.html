@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Connectify – Shawaiz Jutt</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="splash">
+  <div class="spl-glow"></div>
+  <div class="spl-logo">
+    <svg viewBox="0 0 50 50" fill="none">
+      <circle cx="16" cy="18" r="9" fill="white" opacity=".95"/>
+      <circle cx="34" cy="18" r="9" fill="white" opacity=".5"/>
+      <path d="M4 44c0-6.6 5.4-12 12-12s12 5.4 12 12" stroke="white" stroke-width="3.5" stroke-linecap="round" opacity=".95"/>
+      <path d="M22 44c0-6.6 5.4-12 12-12s12 5.4 12 12" stroke="white" stroke-width="3.5" stroke-linecap="round" opacity=".5"/>
+    </svg>
+  </div>
+  <div class="spl-name">Connectify</div>
+  <div class="spl-tagline">Connect · Share · Belong</div>
+  <div class="spl-track"><div class="spl-fill"></div></div>
+</div>
+
+<div id="app">
+  <div class="topbar">
+    <div class="top-logo">Connectify</div>
+    <div class="search-wrap">
+      <div class="sbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input id="searchInp" placeholder="Dhundhein..." autocomplete="off" oninput="doSearch(this.value)" onfocus="doSearch(this.value)" onblur="setTimeout(closeSearch,200)"/>
+      </div>
+      <div class="search-results" id="searchRes"></div>
+    </div>
+    <div class="top-actions">
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
+        <svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <div class="ib" onclick="toggleNotif()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="nb" id="nDot"></div>
+      </div>
+      <div class="ib" onclick="openMsg()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <div class="nb" style="background:var(--brand)"></div>
+      </div>
+      <div class="top-av">SJ</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="sidebar-col">
+      <div class="profile-card">
+        <div class="pc-cover">
+          <button class="pc-edit-btn" onclick="toast('Cover photo badal rahe hain...')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>
+          </button>
+        </div>
+        <div class="pc-body">
+          <div class="pc-av" onclick="toast('Shawaiz Jutt ka profile')">SJ<div class="pc-online"></div></div>
+          <div class="pc-name">Muhammad Shawaiz Jutt</div>
+          <div class="pc-handle">@shawaizjutt · Sukkur, Sindh</div>
+          <div class="pc-role">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16,18 22,12 16,6"/><polyline points="8,6 2,12 8,18"/></svg>
+            Front-end Developer
+          </div>
+          <div class="pc-bio">HTML · CSS · JS · React | Connectify ka creator 🚀</div>
+          <div class="pc-stats">
+            <div class="pcs" onclick="toast('312 posts!')"><div class="pcs-n">312</div><div class="pcs-l">Posts</div></div>
+            <div class="pcs" onclick="toast('1.4k friends!')"><div class="pcs-n">1.4k</div><div class="pcs-l">Friends</div></div>
+            <div class="pcs" onclick="toast('6.2k likes! 🔥')"><div class="pcs-n">6.2k</div><div class="pcs-l">Likes</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-nav">
+        <div class="ni active" onclick="setNav(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>Home Feed
+        </div>
+        <div class="ni" onclick="setNav(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Friends <span class="ni-count" id="sReqC">3</span>
+        </div>
+        <div class="ni" onclick="setNav(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Groups
+        </div>
+        <div class="ni" onclick="showSaved()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          Saved <span class="ni-count green" id="savedC">0</span>
+        </div>
+        <div class="ni" onclick="setNav(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My Profile
+        </div>
+        <div class="ni" onclick="setNav(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Settings
+        </div>
+      </div>
+    </div>
+
+    <div class="feed-col">
+      <div class="stories-row" id="storiesRow"></div>
+      <div class="create-card">
+        <div class="cc-top">
+          <div class="cc-av">SJ</div>
+          <textarea class="cc-input" id="postInput" rows="1" placeholder="Kya soch rahe hain, Shawaiz?" oninput="autoResize(this)"></textarea>
+        </div>
+        <div id="feelPicker" class="feeling-picker"></div>
+        <div id="mediaPrev" class="media-preview"></div>
+        <div class="cc-toolbar">
+          <button class="cc-tool" onclick="addPhotoToPost()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>Photo
+          </button>
+          <button class="cc-tool" onclick="toast('🎥 Video upload coming soon!')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23,7 16,12 23,17"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>Video
+          </button>
+          <button class="cc-tool" onclick="openFeelings()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>Feeling
+          </button>
+          <button class="cc-post-btn" onclick="submitPost()">Post Karein →</button>
+        </div>
+      </div>
+      <div id="feedContainer"></div>
+    </div>
+
+    <div class="right-col">
+      <div class="wcard">
+        <div class="wtitle">Friend Requests <span class="wpill wpill-r" id="rBadge">3</span></div>
+        <div id="freqList"></div>
+      </div>
+      <div class="wcard">
+        <div class="wtitle">Trending Topics</div>
+        <div id="trendList"></div>
+      </div>
+      <div class="wcard">
+        <div class="wtitle">Online Friends <span class="wpill wpill-g">4 online</span></div>
+        <div class="online-list" id="onlineList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="bn-wrap">
+      <div class="bn-item active" onclick="setBnav(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>Home
+      </div>
+      <div class="bn-item" onclick="setBnav(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Friends
+        <div class="bn-dot"></div>
+      </div>
+      <div class="bn-item" onclick="openMsg()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chat
+      </div>
+      <div class="bn-item" onclick="toggleNotif()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Notifs
+        <div class="bn-dot"></div>
+      </div>
+      <div class="bn-item" onclick="toast('Shawaiz Jutt ka profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="notifPanel">
+  <div class="np-hd">Notifications <span class="np-clear" onclick="clearNotifs()">Sab clear karein</span></div>
+  <div id="notifList"></div>
+</div>
+
+<div id="msgPanel">
+  <div class="mph">
+    <div class="mph-av">SM<div class="mph-dot"></div></div>
+    <div style="flex:1;min-width:0">
+      <div class="mph-name">Sara Mirza</div>
+      <div class="mph-status">● Active now</div>
+    </div>
+    <button class="mph-close" onclick="closeMsg(event)">✕</button>
+  </div>
+  <div class="mpbody" id="msgBody"></div>
+  <div class="mpi">
+    <input class="mp-in" id="msgInp" placeholder="Message likhein..."/>
+    <button class="mp-send" onclick="sendMsg()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+    </button>
+  </div>
+</div>
+<div class="toast" id="toastEl"></div>
+<script src="script.js"></script>
+</body>
+</html>
